@@ -44,7 +44,7 @@ client.connect().then(async () => {
                                 id: submissionId
                             }, data: {
                                 status: "Failure",
-                                output: compileError
+                                output: compileError,
                             }
                         });
                     } 
@@ -57,21 +57,6 @@ client.connect().then(async () => {
                 }
             //run the code in "./code/out"
             const respoance = spawn("./code/out");
-
-            let output = "";
-            let errorOutput = "";
-
-            respoance.stdout.on("data", (chunk) => {
-                //here problem we getting result in chunk how can we ensure the data has been completed in chunk now
-                console.log(chunk.toString());
-                output += chunk.toString();
-            })
-
-            //on error
-            respoance.stderr.on("data", (chunk) => {
-                console.log(`error ${chunk.toString()}`);
-                errorOutput += chunk.toString();
-            })
 
 
             //now here we want the code does not go further until it complete this task

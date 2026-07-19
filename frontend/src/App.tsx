@@ -17,19 +17,37 @@ import axios from "axios";
   py
  }
 
+ const BOILERPLATES = {
+  js: `console.log("Hello World");`,
+
+  python: `print("Hello World")`,
+
+  cpp: `#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hello World";
+    return 0;
+}`
+};
+
 
 export function App() {
  
   const textAreaRef=useRef<HTMLTextAreaElement>(null);
   const [status,setStatus]=useState("Processing");
   const [output,setOutput]=useState();
-  const [language,setlanguage]=useState("");
+  const [error,setError]=useState();
+  const [language,setlanguage]=useState("js");
+  const [code,setCode]=useState(BOILERPLATES.js);
 
   async function getsubmissionStatus(submissionId:string){
   const respoance=await axios.get(`${BACKEND_URL}/submission/${submissionId}`);
   if(respoance.data.respoance.status !== "Processing"){
       setStatus(respoance.data.respoance.status);
-      setOutput(respoance.data.respoance.output)
+      setOutput(respoance.data.respoance.output);
+      setError(respoance.data.respoance.stederr);
+
   }else{
     //after some seconds passed again send the get request
     await new Promise(r=> setTimeout(r,2000));
@@ -42,9 +60,9 @@ export function App() {
       <div className="h-screen flex-1 ">
         <div className="flex justify-between">
           <div>
-            <Button onClick={() =>setlanguage("cpp")} variant={language === "cpp" ? "destructive" :"outline"}>C++</Button>
-            <Button  onClick={() =>setlanguage("js")} variant={language === "js" ? "destructive" :"outline"}>javascript</Button>
-            <Button  onClick={() =>setlanguage("py")} variant={language === "py" ? "destructive" :"outline"}>python</Button>
+            <Button onClick={() =>{setlanguage("cpp") ; setCode(BOILERPLATES.cpp);}} variant={language === "cpp" ? "destructive" :"outline"}>C++</Button>
+            <Button  onClick={() =>{setlanguage("js") ; setCode(BOILERPLATES.js)}} variant={language === "js" ? "destructive" :"outline"}>javascript</Button>
+            <Button  onClick={() =>{setlanguage("py") ; setCode(BOILERPLATES.python)}} variant={language === "py" ? "destructive" :"outline"}>python</Button>
             <div>Selected language:
             {language}
           </div>
@@ -63,7 +81,7 @@ export function App() {
 
         </div>
 
-        <textarea ref={textAreaRef} className="bg-white w-full border rounded m-4 p-4 " rows={500} />
+        <textarea value={code} ref={textAreaRef} className="bg-white w-full border rounded m-4 p-4 " rows={500} />
       </div>
       <div className="flex-1 h-screen bg-pink-300">
             <div>Status:
@@ -71,6 +89,9 @@ export function App() {
             </div>
             <div>Output:
               {output}
+            </div>
+             <div>Output:
+              {error ? error :" no error"}
             </div>
       </div>
     </div>

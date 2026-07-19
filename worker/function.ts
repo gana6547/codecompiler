@@ -47,7 +47,7 @@ export const updateSubmission =
                                 id: submissionId
                             }, data: {
                                 status: "Failure",
-                                output: match ? match[0] : "error"
+                                output: match ? match[0] : "error",
                             }
                         })
 

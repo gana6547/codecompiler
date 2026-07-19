@@ -25,7 +25,7 @@ app.post("/submission",async(req,res)=>{
         data:{
             language,
             code,
-            status:"Processing"
+            status:"Processing",
         }
     })
     //pushing the problem with solution in redis queue 
